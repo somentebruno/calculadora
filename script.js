@@ -29,6 +29,15 @@ function appendValue(value) {
     display.value += value;
 }
 
+// Função para apagar o último caractere
+function deleteLastChar() {
+    if (display.value === 'Erro') {
+        clearDisplay();
+    } else {
+        display.value = display.value.slice(0, -1);
+    }
+}
+
 // Função para calcular o resultado
 function calculate() {
     try {
@@ -51,3 +60,20 @@ function calculate() {
         display.value = 'Erro';
     }
 }
+
+// Adiciona suporte ao teclado
+document.addEventListener('keydown', (event) => {
+    const key = event.key;
+    const allowedKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '+', '-', '*', '/'];
+
+    if (allowedKeys.includes(key)) {
+        appendValue(key);
+    } else if (key === 'Enter') {
+        event.preventDefault(); // Evita submissão de formulário
+        calculate();
+    } else if (key === 'Escape') {
+        clearDisplay();
+    } else if (key === 'Backspace') {
+        deleteLastChar();
+    }
+});
