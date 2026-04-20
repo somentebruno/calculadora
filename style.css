@@ -13,11 +13,17 @@ body {
 /* Centralização com Flexbox */
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: #f0f2f5;
     /* Fundo cinza claro para destaque */
     font-family: 'Arial', sans-serif;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #2c3e50;
 }
 
 /* Container da calculadora */
